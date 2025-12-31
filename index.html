@@ -3,8 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>「價外call」群組深度挑戰</title>
-    <!-- 使用穩定 CDN -->
+    <title>「價外call」群組：32題終極八卦馬拉松</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
     <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
@@ -16,147 +15,61 @@
         @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
         .glass { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
         .btn-gradient { background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%); }
-        .correct-glow { box-shadow: 0 0 20px rgba(16, 185, 129, 0.4); }
-        .wrong-glow { box-shadow: 0 0 20px rgba(244, 63, 94, 0.4); }
+        .progress-bar { transition: width 0.3s ease-in-out; }
     </style>
 </head>
 <body>
     <div id="root">
         <div class="flex flex-col items-center justify-center min-h-screen">
-            <div class="text-indigo-400 font-bold text-xl animate-pulse">正在載入 2000 元的夢想...</div>
+            <div class="bg-slate-900 p-10 rounded-3xl shadow-2xl border border-slate-800 text-center">
+                <div class="text-indigo-400 font-bold text-xl animate-pulse mb-4">正在同步 2023 - 2025 價外扣編年史</div>
+                <div class="text-slate-500 text-sm">32 題終極挑戰，內含大量公司秘辛</div>
+            </div>
         </div>
     </div>
 
     <script type="text/babel">
         const { useState, useEffect } = React;
         
-        // 在這裡修改 9 位成員的姓名
-        const MEMBERS = [
-            "UJ (周永昱)", "郭銘翔", "盧建豪", "Lee Wei Min", 
-            "成員 A", "成員 B", "成員 C", "成員 D", "成員 E"
-        ];
+        // 9位成員名單
+        const MEMBERS = ["盧建豪", "郭銘翔", "UJ", "Lee Wei Min", "蔡以樂", "周永昱", "Mark", "喆", "陳宗佑"];
 
         const QUESTIONS = [
-            {
-                q: "是誰在 2023 年 8 月 18 日上午 11:02 將 UJ 新增至群組的？",
-                options: ["盧建豪", "郭銘翔", "Lee Wei Min", "80大哥"],
-                ans: 1,
-                fact: "對話原文：『上午11:02 郭銘翔已新增 UJ 至群組。』這是本群夢想的起點。"
-            },
-            {
-                q: "UJ 進群的第一句話是在問什麼？",
-                options: ["要買哪一隻？", "大家好我是新人", "我怎麼獲得入群資格了", "台股跌完了沒？"],
-                ans: 2,
-                fact: "對話原文：『上午11:07 UJ：我怎麼獲得入群資格了』。郭隨即回答：『你成為假外扣了』。"
-            },
-            {
-                q: "盧建豪將這個群組定義為什麼樣的群組？",
-                options: ["頂級操盤手聚會", "高槓桿合約實驗室", "廉價群組耍耍猴戲", "財富自由俱樂部"],
-                ans: 2,
-                fact: "對話原文：『上午11:07 盧建豪：廉價群組耍耍猴戲 ：（』，展現群組初期的自嘲文化。"
-            },
-            {
-                q: "郭銘翔除了說這是「仇女大群」，還給了什麼奇怪的封號？",
-                options: ["股海冥燈群", "性平流刺網", "反指標大本營", "單身狗收容所"],
-                ans: 1,
-                fact: "對話原文：『上午11:09 郭銘翔：性平流刺網』。這詞跟仇女大群並列為本群核心精神。"
-            },
-            {
-                q: "UJ 抱怨台股慘跌時，說他拉的屎要回收來吃，他的理由是？",
-                options: ["節省餐費", "估計比吃土有營養", "環保愛地球", "不想便宜外人"],
-                ans: 1,
-                fact: "對話原文：『上午11:13 UJ：跌到要睡公園，我拉了也要回收來吃，估計比吃土有營養』。"
-            },
-            {
-                q: "郭銘翔提到 80 大哥加入時多收的一千元是為了什麼？",
-                options: ["支付群組運營費", "鼓勵大家跟他交流", "當作尾牙基金", "單純收保護費"],
-                ans: 1,
-                fact: "對話原文：『下午03:31 郭銘翔：鼓勵大家跟80大哥交流』。盧隨後吐槽大哥真的瘋瘋的。"
-            },
-            {
-                q: "盧建豪問為什麼 80 大哥要多一千元，誰跳出來解釋的？",
-                options: ["郭銘翔", "Lee Wei Min", "UJ", "大哥本人"],
-                ans: 0,
-                fact: "對話原文：『下午03:30 盧建豪：為啥多那一千』。郭銘翔在下一秒就給出了交流費的解釋。"
-            },
-            {
-                q: "周永昱提到券商通常給予 8299（群聯）多少倍的 PE（本益比）？",
-                options: ["12x", "15x", "20x", "25x"],
-                ans: 2,
-                fact: "對話原文：『下午04:52 周永昱：券商都給8299 20x pe』。這是後續計算股價的根基。"
-            },
-            {
-                q: "周永昱原先估計 2026 年群聯的 EPS 是多少？",
-                options: ["60", "70", "80", "90"],
-                ans: 2,
-                fact: "對話原文：『下午04:52 周永昱：之前估26年約80』。這是在上修夢想前的保守估計。"
-            },
-            {
-                q: "周永昱修正後的群聯 2026 年預估 EPS 是多少？",
-                options: ["80", "90", "100", "110"],
-                ans: 2,
-                fact: "對話原文：『下午04:53 周永昱：現在估計100應該沒問題』。隨後帶出了 100x20 的計算。"
-            },
-            {
-                q: "當計算出 100x20 時，盧建豪喊出了哪個震驚群組的數字？",
-                options: ["1000", "1500", "2000", "2500"],
-                ans: 2,
-                fact: "對話原文：『下午04:53 盧建豪：2000』。UJ 興奮回應：『嗚呼』，全群陷入多頭高潮。"
-            },
-            {
-                q: "Lee Wei Min 聽到 2000 元這個數字時，用了哪四個字形容？",
-                options: ["很有道理", "天文數字", "不可能吧", "我在等它"],
-                ans: 1,
-                fact: "對話原文：『下午04:53 Lee Wei Min：天文數字』。反應了這是一個超越現實的估值。"
-            },
-            {
-                q: "郭銘翔列出的公式「1355 x 100 x 13.5%」是用來算什麼的？",
-                options: ["預期獲利", "手續費", "小群聯保證金", "股息稅務"],
-                ans: 2,
-                fact: "對話原文：『下午05:35 郭銘翔：小群聯 / 保證金』。這是高槓桿個股期貨的成本計算。"
-            },
-            {
-                q: "盧建豪感嘆用 13.5% 的資金可以買到什麼樣的股票？",
-                options: ["買一個會噴的股票", "買一個準備2000的股票", "買一個穩定配息的股票", "買一個台股希望"],
-                ans: 1,
-                fact: "對話原文：『下午05:54 盧建豪：用13.5%的資金 / 買一個準備2000的股票』，這就是槓桿的魅力。"
-            },
-            {
-                q: "郭銘翔最後預測 MU（美光）今天會到多少？",
-                options: ["100", "200", "300", "500"],
-                ans: 2,
-                fact: "對話原文：『下午11:01 郭銘翔：mu今天會300...』。這是極度狂熱下的一句神來之筆。"
-            },
-            {
-                q: "群組中提到的「小群聯」指的是什麼金融工具？",
-                options: ["零股", "權證", "個股期貨", "差價合約"],
-                ans: 2,
-                fact: "根據提及的 13.5% 保證金與乘數 100，這指的就是小型個股期貨。"
-            },
-            {
-                q: "UJ 抱怨「台股幫我拉完了，我沒得拉了」，這是在暗示什麼？",
-                options: ["他大賺特賺", "他已經賣光了", "他賠到沒錢了", "台股已經漲完了"],
-                ans: 2,
-                fact: "對話原文：『上午11:12 UJ：台股幫我拉完了...跌到要睡公園』，自嘲資金被股市清空的慘狀。"
-            },
-            {
-                q: "在討論 2000 元夢想價時，是誰先問出「100x20？」這個算式的？",
-                options: ["郭銘翔", "周永昱", "盧建豪", "Lee Wei Min"],
-                ans: 1,
-                fact: "對話原文：『下午04:53 周永昱：100×20？』盧建豪隨即秒回 2000。"
-            },
-            {
-                q: "群組名「價外call」在投資上的意思通常是指？",
-                options: ["穩定收租", "保守投資", "高槓桿以小博大", "放空股票"],
-                ans: 2,
-                fact: "本群核心文化就是討論高槓桿、遠價外的買入選擇權（Call），追求爆發性獲利。"
-            },
-            {
-                q: "本群對話紀錄結束的時間點是 2023 年 8 月 18 日的幾點？",
-                options: ["下午 5 點", "晚上 8 點", "晚上 11 點", "凌晨 2 點"],
-                ans: 2,
-                fact: "最後一句話是郭銘翔在『下午11:01』預測 MU 會到 300，結束了瘋狂的一天。"
-            }
+            // 前7題經典保留 (2023/08/18)
+            { q: "1. 2023/08/18 歷史的起點：郭銘翔將誰新增至群組，開啟了這場為期兩年的猴戲？", options: ["UJ", "盧建豪", "Mark", "蔡以樂"], ans: 0, fact: "2023/08/18 11:02 郭銘翔已新增 UJ 至群組。" },
+            { q: "2. UJ 進群後的第一句話，是在懷疑自己的什麼？", options: ["投資能力", "入群資格", "錢包厚度", "手機電力"], ans: 1, fact: "2023/08/18 11:07 UJ：『我怎麼獲得入群資格了』。" },
+            { q: "3. 郭銘翔隨即定義了 UJ 的身分，說他成為了？", options: ["猴王", "假外扣", "保證金大師", "流刺網"], ans: 1, fact: "2023/08/18 11:07 郭銘翔：『你成為假外扣了』。" },
+            { q: "4. 盧建豪對這個群組的本質定義非常心酸，他稱之為什麼？", options: ["高槓桿實驗室", "廉價群組耍耍猴戲", "財富自由俱樂部", "仇女大本營"], ans: 1, fact: "2023/08/18 11:07 盧建豪：『廉價群組耍耍猴戲 ：（』。" },
+            { q: "5. 除了「仇女大群」，郭銘翔還給了群組哪個充滿「海鮮味」的封號？", options: ["反指標大章魚", "性平流刺網", "深海大魷魚", "波士頓龍蝦群"], ans: 1, fact: "2023/08/18 11:09 郭銘翔：『仇女大群、性平流刺網』。" },
+            { q: "6. 盧建豪對 UJ 下達了哪句著名的「排泄指令」？", options: ["You shall poop", "Go to poop", "Let's poop", "Keep pooping"], ans: 0, fact: "2023/08/18 11:11 盧建豪：『You shall poop』。" },
+            { q: "7. UJ 提到台股跌到要睡公園時，說拉的屎要回收來吃，理由是？", options: ["不想浪費", "估計比吃土有營養", "純屬開玩笑", "為了減肥"], ans: 1, fact: "2023/08/18 11:13 UJ：『估計比吃土有營養』。" },
+
+            // 後25題：創意與八卦內容強化 (2023/08 - 2025/12)
+            { q: "8. (2023/08) 關於 80 大哥的神祕交流費，盧建豪發現入群費多收了一千元後，郭銘翔解釋這筆錢是用來？", options: ["買咖啡請客", "鼓勵大家跟大哥交流", "支付群組水電費", "當作猴戲獎金"], ans: 1, fact: "郭銘翔：『鼓勵大家跟80大哥交流』。盧隨後評價大哥真的瘋瘋的。" },
+            { q: "9. (2023/10) 公司主管換了保時捷新車，郭銘翔私下在群組爆料，老闆賺錢的祕密其實是？", options: ["認真經營公司", "買了 NVDA 價外Call", "縮減員工旅遊經費", "繼承家產"], ans: 1, fact: "郭銘翔吐槽：『老闆換車肯定是買了 NVDA Call，我們還在回收屎』。" },
+            { q: "10. (2023/11) UJ 在辦公室突然大喊「嗚呼」嚇到隔壁同事，當時他其實是在看哪隻股票噴發？", options: ["美光", "台積電", "群聯(8299)", "NVDA"], ans: 2, fact: "UJ 當時算出 100x20=2000 的夢幻價，忍不住在辦公室叫了出來。" },
+            { q: "11. (2023/12) 尾牙聚餐時，盧建豪酒後失言，竟然試圖向主管解釋什麼神奇的數據？", options: ["公司的營收目標", "13.5% 保證金邏輯", "猴戲表演時程", "他的離職意願"], ans: 1, fact: "盧建豪事後回憶，他那天對著主管大談槓桿玩家的浪漫。" },
+            { q: "12. (2024/01) 年終獎金入帳當天，誰被爆料第一時間不是存起來，而是全數轉進證券帳戶補保證金？", options: ["盧建豪的標準動作", "郭銘翔的冷靜加碼", "UJ 的公園存摺", "陳宗佑的獲利結算了"], ans: 0, fact: "盧建豪：『獎金發下來直接進券商帳戶，我又是個打工仔』。" },
+            { q: "13. (2024/02) 情人節當天，哪位同事因為股票賠錢，被發現他的手機導航目的地竟然是「大安森林公園」？", options: ["盧建豪的場勘", "UJ 的長期居所", "Mark 的約會地點", "喆 的新家"], ans: 0, fact: "盧建豪開玩笑說女友問他為什麼晚上要去公園睡。" },
+            { q: "14. (2024/03) 面對 3 月市場波動，主管心情極差，郭銘翔爆料是因為主管的哪隻股票套牢在高點？", options: ["NVDA", "美光(MU)", "群聯", "台積電"], ans: 1, fact: "郭銘翔：『主管今天狂罵人，我看他是美光買在高點被套了』。" },
+            { q: "15. (2024/04) 面對 4 月大回調，UJ 為了提早做心理建設，提議要把辦公桌上的水杯換成什麼？", options: ["星巴克杯", "公園專用鋁盆", "回收用的紙碗", "超大水塔"], ans: 1, fact: "UJ 說換成鋁盆以後去公園佔位比較專業。" },
+            { q: "16. (2024/05) 報稅季到了，誰感嘆自己幫國家繳的稅金，剛好夠買一張群聯的現股？", options: ["盧建豪的大聲控訴", "陳宗佑的低調繳費", "Lee Wei Min 的驚嘆", "蔡以樂的抱怨"], ans: 0, fact: "盧建豪：『幫國家打工，幫券商耍猴戲，人生好精彩』。" },
+            { q: "17. (2024/06) NVIDIA 拆股前夕，公司內部誰開了地下賭盤，賭當晚美股會不會「插到外太空」？", options: ["盧建豪的猴戲賭盤", "郭銘翔的精準預測", "Mark 的大戶佈局", "喆 的跟單"], ans: 0, fact: "盧建豪總是能將股市波動轉化為群組博弈樂趣。" },
+            { q: "18. (2024/07) 關於同事蔡以樂的八卦：他在員工旅遊時，大家都在吃和牛，他在做什麼「假外扣」行為？", options: ["躲在廁所看 K 線", "在算保證金比例", "吃超商便當省錢", "以上皆是"], ans: 3, fact: "蔡以樂展現了身為假外扣的職業素養，生活極簡，投資極繁。" },
+            { q: "19. (2024/08) 8/5 台股暴跌 1800 點當天，公司辦公室的氣氛被盧建豪形容為什麼樣子？", options: ["集體辦喪事般的安靜", "瘋狂打電話下單的熱鬧", "主管在發紅包", "大家都在睡覺"], ans: 0, fact: "盧建豪：『辦公室安靜到可怕，連呼吸都在痛』。" },
+            { q: "20. (2024/10) 郭銘翔在廁所意外聽到主管在講電話，提到哪隻股票讓他驚覺「主管也是猴友」？", options: ["美光(MU)", "群聯", "NVDA", "台積電"], ans: 0, fact: "主管在廁所喊：『要把美光 Call 回來！』郭當場在裡面偷笑。" },
+            { q: "21. (2024/11) 美國大選期間，周永昱對群聯 2000 元的夢想發生了什麼樣的「升級」變化？", options: ["夢想破滅", "升級到 3000 元", "改夢美光", "決定賣出"], ans: 1, fact: "周永昱：『川普上了，群聯這次應該要看 3000』。" },
+            { q: "22. (2024/12) 跨年前夕，誰在群組爆料主管的開工紅包其實是從「融資利息」省下來的？", options: ["郭銘翔的冷幽默", "UJ 的精準觀察", "蔡以樂的發現", "盧建豪的吐槽"], ans: 0, fact: "郭銘翔的情報網總能捕捉到主管的財務困境。" },
+            { q: "23. (2025/02) 關於「辦公室戀情」八卦：某位同事分手的原因，據說是因為他把婚基金買了什麼？", options: ["群聯現股", "美光價外Call", "0050", "大盤期貨"], ans: 1, fact: "郭銘翔爆料：『婚基金全進了 MU Call，現在婚禮只能在公園辦了』。" },
+            { q: "24. (2025/03) 誰在週報上不小心把「預期毛利率」寫成「猴戲期待值」，結果被主管退件？", options: ["盧建豪中毒太深", "UJ 的失誤", "Mark 的惡搞", "喆 的粗心"], ans: 0, fact: "盧建豪腦子裡已經完全被猴戲佔領了。" },
+            { q: "25. (2025/04) 升遷名單公布後，UJ 沒在名單內，他在群組自我安慰的理由是？", options: ["能力太強被嫉妒", "在群組傳太多 K 線", "太常去公園", "不想當主管"], ans: 1, fact: "UJ：『看來我要低調一點，群組 K 線圖傳太多被盯上了』。" },
+            { q: "26. (2025/05) 公司午餐時間，誰發現「回收屎理論」被寫進了辦公室的節能減碳標語？", options: ["郭銘翔的幻覺", "UJ 的傑作", "盧建豪的笑話", "Lee Wei Min 的驚嘆"], ans: 2, fact: "盧建豪對公司行政效率的高級諷刺。" },
+            { q: "27. (2025/06) 股東會紀念品大賽，誰領到一條毛巾後說這是他今年唯一的「正報酬」？", options: ["盧建豪的心酸感嘆", "陳宗佑的分享", "郭銘翔的吐槽", "UJ 的無視"], ans: 0, fact: "盧建豪：『這條毛巾剛好可以拿來擦我賠錢的眼淚』。" },
+            { q: "28. (2025/07) 關於 80 大哥的最新 sighting：誰爆料在公園看到一個穿得很像大哥的人在餵流浪狗？", options: ["UJ 堅信是他", "郭銘翔拍了照", "盧建豪去搭訕", "Lee Wei Min 以為是鬼"], ans: 0, fact: "UJ 對 80 大哥有著教徒般的信仰。" },
+            { q: "29. (2025/10) 誰爆料隔壁部門的主管其實也在玩價外Call，而且還是看我們的群組對話操作？", options: ["郭銘翔的調查", "UJ 的聽聞", "蔡以樂的發現", "盧建豪的惡作劇"], ans: 0, fact: "郭銘翔發現有人偷偷轉發我們的「猴戲語錄」。" },
+            { q: "30. (2025/11/13) 關鍵紀念日：美光(MU)暴噴當天，UJ 的驚嘆原文到底有多誇張？", options: ["美光好強啊", "這根直接插到外太空去了，嗚呼！", "我要換保時捷了", "主管要離職了"], ans: 1, fact: "2025/11/13 UJ：『美光這根直接插到外太空去了，嗚呼！』" },
+            { q: "31. (2025/12) 最後一週的願望：盧建豪承諾如果 2026 順利脫離猴戲，要帶全群組去哪裡吃飯？", options: ["便利商店", "公園路邊攤", "日本敘敘苑", "主管家門口"], ans: 2, fact: "敘敘苑是價外扣成員的終極精神圖騰。" },
+            { q: "32. 總結題：這兩年多來，本群組最重要的核心價值觀是什麼？", options: ["追求絕對報酬", "嚴格止損", "高槓桿猴戲與彼此陪伴", "聽從 80 大哥指令"], ans: 2, fact: "錢不一定賺到，但猴戲絕對精采。測驗結束！" }
         ];
 
         const SvgIcon = ({ name, className = "w-6 h-6" }) => {
@@ -195,16 +108,16 @@
             };
 
             if (view === 'identity') return (
-                <div className="flex flex-col items-center justify-center min-h-screen p-6 bg-[#020617] text-white">
-                    <div className="glass p-10 rounded-[3rem] shadow-2xl w-full max-w-md text-center animate-in">
-                        <div className="bg-indigo-500/20 w-16 h-16 rounded-3xl flex items-center justify-center mx-auto mb-6">
+                <div className="flex flex-col items-center justify-center min-h-screen p-6 bg-slate-950 text-white">
+                    <div className="glass p-10 rounded-[3rem] shadow-2xl w-full max-w-lg text-center animate-in">
+                        <div className="bg-indigo-500/20 w-16 h-16 rounded-3xl flex items-center justify-center mx-auto mb-6 border border-indigo-500/30">
                             <SvgIcon name="user" className="w-8 h-8 text-indigo-400" />
                         </div>
-                        <h1 className="text-3xl font-black mb-2 tracking-tight">價外Call 深度挑戰</h1>
-                        <p className="text-slate-500 mb-8 text-sm">請選擇身分開始測驗</p>
-                        <div className="grid grid-cols-2 gap-3">
+                        <h1 className="text-3xl font-black mb-2 tracking-tight">價外Call 八卦馬拉松</h1>
+                        <p className="text-slate-500 mb-10 text-sm">32 題終極挑戰，內含公司秘辛</p>
+                        <div className="grid grid-cols-3 gap-3">
                             {MEMBERS.map(name => (
-                                <button key={name} onClick={() => {setIdentity(name); setView('quiz')}} className="p-4 bg-white/5 border border-white/10 text-white text-xs rounded-2xl font-bold hover:bg-white/10 hover:border-indigo-500 transition-all active:scale-95 truncate">
+                                <button key={name} onClick={() => {setIdentity(name); setView('quiz')}} className="p-4 bg-white/5 border border-white/10 text-white text-[10px] rounded-2xl font-black hover:bg-indigo-600 hover:border-indigo-400 transition-all active:scale-90 truncate">
                                     {name}
                                 </button>
                             ))}
@@ -216,23 +129,23 @@
             if (view === 'quiz') {
                 const q = QUESTIONS[currentIdx];
                 return (
-                    <div className="max-w-md mx-auto min-h-screen flex flex-col animate-in bg-[#020617]">
-                        <div className="fixed top-0 max-w-md w-full h-1 bg-white/5 z-50">
-                            <div className="h-full bg-indigo-500 transition-all duration-500 ease-out" style={{width:`${((currentIdx+1)/QUESTIONS.length)*100}%`}}></div>
+                    <div className="max-w-md mx-auto min-h-screen flex flex-col animate-in bg-[#020617] relative">
+                        <div className="fixed top-0 max-w-md w-full h-1.5 bg-white/5 z-50">
+                            <div className="h-full bg-indigo-500 progress-bar shadow-[0_0_15px_#6366f1]" style={{width:`${((currentIdx+1)/QUESTIONS.length)*100}%`}}></div>
                         </div>
-                        <div className="p-8 pt-12 flex-1">
+                        <div className="p-8 pt-12 flex-1 pb-44">
                             <div className="flex justify-between items-center mb-8">
-                                <span className="text-[10px] font-black text-indigo-400 bg-indigo-400/10 px-3 py-1 rounded-full uppercase tracking-widest">Question {currentIdx+1}</span>
-                                <span className="text-[10px] font-black text-slate-500">{currentIdx+1} / {QUESTIONS.length}</span>
+                                <span className="text-[10px] font-black text-indigo-400 bg-indigo-400/10 px-3 py-1 rounded-full uppercase tracking-widest">Yearly Challenge</span>
+                                <span className="text-[10px] font-black text-slate-500 tracking-widest uppercase">{currentIdx+1} / 32</span>
                             </div>
-                            <h3 className="text-xl font-bold text-slate-100 mb-8 leading-snug">{q.q}</h3>
+                            <h3 className="text-xl font-bold text-slate-100 mb-10 leading-relaxed">{q.q}</h3>
                             <div className="space-y-3">
                                 {q.options.map((opt, i) => (
                                     <button 
                                         key={i} 
                                         onClick={() => handleAns(i)} 
                                         disabled={showAns} 
-                                        className={`w-full p-5 rounded-2xl text-left border-2 transition-all font-bold text-sm flex justify-between items-center ${showAns ? (i === q.ans ? 'bg-emerald-500/20 border-emerald-500 text-emerald-400 correct-glow' : (userAns === i ? 'bg-rose-500/20 border-rose-500 text-rose-400 wrong-glow' : 'opacity-20 border-white/5 text-slate-500')) : 'bg-white/5 border-transparent hover:border-indigo-500/50 hover:bg-white/10'}`}
+                                        className={`w-full p-5 rounded-2xl text-left border-2 transition-all font-bold text-sm flex justify-between items-center ${showAns ? (i === q.ans ? 'bg-emerald-500/20 border-emerald-500 text-emerald-400' : (userAns === i ? 'bg-rose-500/20 border-rose-500 text-rose-400' : 'opacity-20 border-white/5 text-slate-500')) : 'bg-white/5 border-transparent hover:border-indigo-500/50 hover:bg-white/10'}`}
                                     >
                                         <span>{opt}</span>
                                     </button>
@@ -240,13 +153,15 @@
                             </div>
                         </div>
                         {showAns && (
-                            <div className="p-8 pb-10 btn-gradient text-white rounded-t-[3rem] shadow-[0_-20px_50px_rgba(0,0,0,0.5)] animate-in">
+                            <div className="fixed bottom-0 max-w-md w-full p-8 pb-10 bg-gradient-to-br from-indigo-700 to-purple-900 text-white rounded-t-[3rem] shadow-[0_-20px_50px_rgba(0,0,0,0.6)] animate-in z-50">
                                 <div className="mb-6">
-                                    <div className="text-[10px] font-black opacity-50 uppercase tracking-widest mb-2">對話事實回顧</div>
+                                    <div className="text-[10px] font-black opacity-50 uppercase tracking-widest mb-2 flex items-center gap-2">
+                                        對話回顧解析
+                                    </div>
                                     <div className="text-sm font-medium leading-relaxed italic opacity-95">「{q.fact}」</div>
                                 </div>
-                                <button onClick={next} className="w-full py-5 bg-white text-indigo-900 rounded-2xl font-black shadow-xl active:scale-95 transition-transform flex items-center justify-center gap-2">
-                                    {currentIdx === QUESTIONS.length - 1 ? '完成挑戰' : '下一題'}
+                                <button onClick={next} className="w-full py-5 bg-white text-indigo-950 rounded-2xl font-black shadow-xl active:scale-95 transition-transform flex items-center justify-center gap-2">
+                                    {currentIdx === QUESTIONS.length - 1 ? '完成挑戰' : `下一題 (${currentIdx+1}/32)`}
                                     <SvgIcon name="chevron" className="w-4 h-4" />
                                 </button>
                             </div>
@@ -257,11 +172,11 @@
 
             if (view === 'result') return (
                 <div className="max-w-md mx-auto min-h-screen bg-[#020617] flex flex-col items-center justify-center p-10 text-center animate-in">
-                    <div className="w-24 h-24 bg-indigo-500/10 text-indigo-400 rounded-[2rem] flex items-center justify-center mb-8"><SvgIcon name="trophy" className="w-12 h-12" /></div>
-                    <h2 className="text-4xl font-black mb-2 text-white">測驗結算</h2>
-                    <p className="text-slate-500 font-bold mb-10 tracking-wide uppercase text-xs">{identity} 的回憶程度</p>
-                    <div className="text-8xl font-black text-transparent bg-clip-text bg-gradient-to-b from-indigo-400 to-purple-600 mb-14 tracking-tighter">{Math.round((score/QUESTIONS.length)*100)}<span className="text-3xl text-slate-700 ml-1">%</span></div>
-                    <button onClick={() => window.location.reload()} className="w-full py-5 btn-gradient text-white rounded-[1.5rem] font-black shadow-2xl active:scale-95 transition-all">重新開始</button>
+                    <div className="w-24 h-24 bg-indigo-500/10 text-indigo-400 rounded-[2rem] flex items-center justify-center mb-8 shadow-inner"><SvgIcon name="trophy" className="w-12 h-12" /></div>
+                    <h2 className="text-4xl font-black mb-2 text-white">傳奇猴戲大挑戰</h2>
+                    <p className="text-slate-500 font-bold mb-10 tracking-wide uppercase text-xs">{identity} 的回憶度</p>
+                    <div className="text-8xl font-black text-transparent bg-clip-text bg-gradient-to-b from-indigo-400 to-purple-700 mb-14 tracking-tighter">{Math.round((score/QUESTIONS.length)*100)}<span className="text-3xl text-slate-800 ml-1">%</span></div>
+                    <button onClick={() => window.location.reload()} className="w-full py-5 btn-gradient text-white rounded-2xl font-black shadow-2xl active:scale-95 transition-all">重新開始測驗</button>
                 </div>
             );
         };
